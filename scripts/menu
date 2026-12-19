@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+app="$PWD/.build/ClADBlock.app/Contents"
+mkdir -p "$app/MacOS"
+cat > "$app/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>ClADBlock</string>
+<key>CFBundleExecutable</key><string>ClADBlock</string>
+<key>CFBundleIdentifier</key><string>local.cladblock.menu</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSUIElement</key><true/>
+</dict></plist>
+PLIST
+swiftc -parse-as-library -module-cache-path "$PWD/.build/SwiftModules" mac/Controller.swift mac/Menu.swift -o "$app/MacOS/ClADBlock"
+codesign --force --sign - "$app/.."

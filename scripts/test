@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ ! -f .build/filters.json ]; then
+    .venv/bin/python -m cladblock update --home .build
+fi
+.venv/bin/python -m unittest discover -s tests -v
+swiftc -parse-as-library -module-cache-path "$PWD/.build/SwiftModules" mac/Controller.swift tests/ControllerCheck.swift -o .build/controller-check
+.build/controller-check
+swiftc -swift-version 6 -module-cache-path "$PWD/.build/SwiftModules" tests/Page.swift -o .build/page-check
+PYTHONPATH=. .venv/bin/python tests/page.py | .build/page-check
+codesign --verify --deep --strict .build/ClADBlock.app

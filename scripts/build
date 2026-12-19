@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export UV_CACHE_DIR="$PWD/.cache"
+uv sync --frozen
+export PYO3_PYTHON="$PWD/.venv/bin/python"
+export RUSTFLAGS="-C link-arg=-undefined -C link-arg=dynamic_lookup"
+cargo build --manifest-path native/Cargo.toml --release --locked
+cp native/target/release/lib_filter.dylib cladblock/_filter.so.new
+mv cladblock/_filter.so.new cladblock/_filter.so
+./scripts/menu
