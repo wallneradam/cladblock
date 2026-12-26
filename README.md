@@ -6,7 +6,7 @@ I built ClADBlock because I kept seeing ads while Claude was looking things up. 
 
 ClADBlock lives in the Mac menu bar. Once you set it up, open Claude from the Dock as usual. Click the shield to pause filtering, change lists, or let a site through. Your other browsers keep their own settings.
 
-**Status** · Experimental · Apple Silicon · Build from source
+**Apple Silicon** · Build from source
 
 [Install](#install) · [Everyday use](#everyday-use) · [Remove](#remove-cladblock) · [How it works](docs/technical-notes.md)
 
@@ -17,7 +17,7 @@ ClADBlock runs a local proxy on your Mac. To block requests and hide ads on HTTP
 > [!IMPORTANT]
 > The proxy setting applies to **Claude Desktop as a whole**. Other requests from the app can pass through the proxy, including sensitive data. Certificate trust can also extend beyond Claude. Keep the private key on your Mac. Skip this setup if you need browser-only isolation or rely on a managed proxy.
 
-**What about YouTube?** ClADBlock includes rules for the YouTube player. Some ads can still get through, especially after player updates. If playback breaks, pause filtering and reload the page.
+**What about YouTube?** ClADBlock includes rules for the YouTube player. If playback breaks, pause filtering and reload the page.
 
 ## Install
 
